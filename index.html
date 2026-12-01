@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>詳細解説のお申し込み｜Story Design house</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:#fcf7f4;color:#222;font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;-webkit-text-size-adjust:100%}
+  main{min-height:100%;max-width:440px;margin:0 auto;padding:48px 24px 24px;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .logo{width:112px;height:auto;margin-bottom:32px}
+  h1{font-size:19px;line-height:1.6;color:#ca4f26;font-weight:600;margin-bottom:14px}
+  .lead{font-size:13px;line-height:1.9;margin-bottom:28px}
+  .btn{display:block;width:100%;background:#ca4f26;color:#fff;text-decoration:none;font-size:16px;font-weight:600;padding:16px 0;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+  .btn:active{opacity:.85}
+  .sub{margin-top:26px;font-size:12px;color:#888}
+  .sub a{color:#888}
+  .spacer{flex:1;min-height:40px}
+  footer{font-size:11px;color:#999;line-height:1.7}
+  footer a{color:#999;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.svg" alt="Story Design house">
+  <h1>このレポートの詳しい解説を<br>無料でお届けします</h1>
+  <p class="lead">オンライン（30分）でご説明します。<br>受付期限：2026年12月23日（水）</p>
+  <a id="toForm" class="btn" href="#">お申し込みフォームへ進む</a>
+  <p class="sub">Story Design houseについて <a id="toSite" href="#">サイトを見る</a></p>
+  <div class="spacer"></div>
+  <footer>メール・電話でも受け付けております<br>
+    <a href="mailto:branding@storydesign-h.com">branding@storydesign-h.com</a>／<a href="tel:0367598989">03-6759-8989</a></footer>
+</main>
+<script>
+(function () {
+  var LOG = 'https://script.google.com/macros/s/AKfycbx_OwYmadN6HjjhBRExXHSiQMFYLby6VDOSg3MQJ6m9h2fy52KODoahzZ-TqTkjYtptFA/exec';
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdwanJT-9pOK4ZwrD2WfEzm9d7KlCrYR8juYiPAM4_p_aBklw/viewform?usp=pp_url&entry.26931615=';
+  var SITE = 'https://www.sd-h.jp/?utm_source=letter&utm_medium=qr&utm_campaign=letter261201';
+  var id = (new URLSearchParams(location.search).get('id') || '').slice(0, 20);
+  var formUrl = FORM + encodeURIComponent(id);
+  document.getElementById('toForm').href = formUrl;
+  document.getElementById('toSite').href = SITE;
+
+  function log(ev) {
+    try {
+      fetch(LOG + '?id=' + encodeURIComponent(id) + '&ev=' + ev,
+        { mode: 'no-cors', credentials: 'omit', keepalive: true, cache: 'no-store' });
+    } catch (e) {}
+  }
+  function go(ev, url) {
+    return function (e) {
+      e.preventDefault();
+      log(ev);
+      setTimeout(function () { location.href = url; }, 250);
+    };
+  }
+  log('open');
+  document.getElementById('toForm').addEventListener('click', go('form', formUrl));
+  document.getElementById('toSite').addEventListener('click', go('site', SITE));
+})();
+</script>
+</body>
+</html>
